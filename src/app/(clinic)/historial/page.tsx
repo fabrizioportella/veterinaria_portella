@@ -131,12 +131,12 @@ export default function HistorialPage() {
   const firma = user?.nombre || "—";
   const selectedPet = mascotas.find((pet) => String(pet.id) === mascotaId);
   const petFilter = mascotaQuery.trim().toLowerCase();
-  const normalizedDniQuery = petFilter
-    .replace(/^dni\b[\s:]*/, "")
+  const normalizedDocumentQuery = petFilter
+    .replace(/^(dni|ruc)\b[\s:]*/, "")
     .replace(/\D/g, "");
-  const isDniQuery =
-    /^\d+$/.test(normalizedDniQuery) &&
-    (/^\d/.test(petFilter) || /^dni\b/.test(petFilter));
+  const isDocumentQuery =
+    /^\d+$/.test(normalizedDocumentQuery) &&
+    (/^\d/.test(petFilter) || /^(dni|ruc)\b/.test(petFilter));
   const filteredPets = mascotas
     .filter((pet) => {
       if (!petFilter) return true;
@@ -144,6 +144,7 @@ export default function HistorialPage() {
         pet.nombre,
         pet.cliente_nombre,
         pet.cliente_dni,
+        pet.cliente_numero_documento,
         pet.especie,
         pet.raza,
       ]
@@ -151,8 +152,10 @@ export default function HistorialPage() {
         .join(" ")
         .toLowerCase()
         .includes(petFilter);
-      const dni = String(pet.cliente_dni || "").replace(/\D/g, "");
-      return textMatches || (isDniQuery && dni.includes(normalizedDniQuery));
+      const document = String(
+        pet.cliente_numero_documento || pet.cliente_dni || ""
+      ).replace(/\D/g, "");
+      return textMatches || (isDocumentQuery && document.includes(normalizedDocumentQuery));
     })
     .slice(0, 20);
 
@@ -239,7 +242,9 @@ export default function HistorialPage() {
                                   <span>
                                     {[
                                       pet.cliente_nombre,
-                                      pet.cliente_dni ? `DNI ${pet.cliente_dni}` : "",
+                                      pet.cliente_numero_documento
+                                        ? `${pet.cliente_tipo_documento || "DNI"} ${pet.cliente_numero_documento}`
+                                        : pet.cliente_dni ? `DNI ${pet.cliente_dni}` : "",
                                       pet.especie,
                                       pet.raza,
                                     ]

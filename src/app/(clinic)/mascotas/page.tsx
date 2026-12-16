@@ -26,7 +26,9 @@ const empty = {
 };
 
 function ownerLabel(c: Cliente) {
-  return `${c.nombre}${c.dni ? ` · DNI ${c.dni}` : ""}`;
+  const number = c.numero_documento || c.dni;
+  const type = c.tipo_documento || "DNI";
+  return `${c.nombre}${number ? ` · ${type} ${number}` : ""}`;
 }
 
 export default function MascotasPage() {
@@ -125,7 +127,8 @@ export default function MascotasPage() {
     const fd = new FormData(e.currentTarget);
     const payload = {
       nombre: String(fd.get("nombre") || ""),
-      dni: String(fd.get("dni") || ""),
+      tipo_documento: String(fd.get("tipo_documento") || "DNI"),
+      numero_documento: String(fd.get("numero_documento") || ""),
       telefono: String(fd.get("telefono") || ""),
       email: String(fd.get("email") || ""),
       direccion: String(fd.get("direccion") || ""),
@@ -163,7 +166,7 @@ export default function MascotasPage() {
   const filteredOwners = clientes
     .filter((c) => {
       if (!ownerFilter) return true;
-      const blob = [c.nombre, c.dni, c.telefono, c.email]
+      const blob = [c.nombre, c.dni, c.numero_documento, c.telefono, c.email]
         .filter(Boolean)
         .join(" ")
         .toLowerCase();
@@ -228,7 +231,9 @@ export default function MascotasPage() {
                         <strong>{c.nombre}</strong>
                         <span>
                           {[
-                            c.dni ? `DNI ${c.dni}` : "",
+                            (c.numero_documento || c.dni)
+                              ? `${c.tipo_documento || "DNI"} ${c.numero_documento || c.dni}`
+                              : "",
                             c.telefono || "",
                           ]
                             .filter(Boolean)
@@ -331,16 +336,23 @@ export default function MascotasPage() {
             <input name="nombre" required autoFocus />
           </div>
           <div className="field">
-            <label>DNI (8 dígitos)</label>
+            <label>Tipo de documento</label>
+            <select name="tipo_documento" defaultValue="DNI">
+              <option value="DNI">DNI</option>
+              <option value="RUC">RUC</option>
+            </select>
+          </div>
+          <div className="field">
+            <label>Número de documento</label>
             <input
-              name="dni"
+              name="numero_documento"
               required
               inputMode="numeric"
-              pattern="\d{8}"
-              maxLength={8}
-              placeholder="12345678"
-              title="Exactamente 8 dígitos"
-              onInput={(e) => onDigitsOnly(e, 8)}
+              pattern="\d{8,11}"
+              maxLength={11}
+              placeholder="DNI: 12345678 · RUC: 20123456789"
+              title="DNI de 8 o RUC de 11 dígitos, según el tipo seleccionado"
+              onInput={(e) => onDigitsOnly(e, 11)}
             />
           </div>
           <div className="field">

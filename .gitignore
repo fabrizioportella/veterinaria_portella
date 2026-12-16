@@ -2,6 +2,11 @@ node_modules
 .next
 data/*.db
 data/*.db-*
+data/sunat-artifacts/
+backups/
+.env
+.env.*
+!.env.example
 .env*.local
 *.log
 .DS_Store

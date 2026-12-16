@@ -6,18 +6,25 @@
     "dev": "node --experimental-sqlite ./node_modules/next/dist/bin/next dev -H 0.0.0.0 -p 3000",
     "build": "node --experimental-sqlite ./node_modules/next/dist/bin/next build",
     "start": "node --experimental-sqlite ./node_modules/next/dist/bin/next start -H 0.0.0.0 -p 3000",
-    "db:seed": "node --experimental-sqlite --import tsx scripts/seed.ts"
+    "db:seed": "node --experimental-sqlite --import tsx scripts/seed.ts",
+    "db:backup": "node --experimental-sqlite --import tsx scripts/backup-db.ts",
+    "test": "node --experimental-sqlite --import tsx --test src/lib/billing.test.ts src/lib/customer-lookup.test.ts src/lib/sunat.test.ts"
   },
   "dependencies": {
     "date-fns": "^4.1.0",
+    "fast-xml-parser": "^5.2.5",
+    "fflate": "^0.8.2",
     "lucide-react": "^1.49.0",
     "next": "^15.1.6",
+    "node-forge": "^1.3.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "xml-crypto": "^6.1.2",
     "zod": "^3.24.1"
   },
   "devDependencies": {
     "@types/node": "^22.10.7",
+    "@types/node-forge": "^1.3.14",
     "@types/react": "^19.0.7",
     "@types/react-dom": "^19.0.3",
     "tsx": "^4.19.2",

@@ -12,6 +12,9 @@ const links = [
   { href: "/clientes", label: "Clientes" },
   { href: "/mascotas", label: "Mascotas" },
   { href: "/citas", label: "Calendario" },
+  { href: "/facturacion", label: "Facturación" },
+  { href: "/inventario", label: "Inventario" },
+  { href: "/configuracion", label: "Configuración tributaria" },
   { href: "/historial", label: "Historial clínico" },
   { href: "/pendientes", label: "Pendientes" },
 ];
@@ -104,7 +107,7 @@ export function Sidebar() {
   const navLinks =
     user && canManageUsers(user.rol)
       ? [...links, { href: "/usuarios", label: "Usuarios" }]
-      : links;
+      : links.filter((link) => link.href !== "/configuracion");
 
   return (
     <aside className="sidebar">

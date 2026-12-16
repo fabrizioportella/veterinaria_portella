@@ -13,9 +13,20 @@ const empty = {
   id: 0,
   nombre: "",
   dni: "",
+  tipo_documento: "DNI",
+  numero_documento: "",
   telefono: "",
   email: "",
   direccion: "",
+  nombres: "",
+  apellido_paterno: "",
+  apellido_materno: "",
+  nombre_comercial: "",
+  estado_contribuyente: "",
+  condicion_domicilio: "",
+  departamento: "",
+  provincia: "",
+  distrito: "",
   notas: "",
 };
 
@@ -47,10 +58,20 @@ export default function ClientesPage() {
     const payload = {
       id: idValue ? Number(idValue) : undefined,
       nombre: String(fd.get("nombre") || ""),
-      dni: String(fd.get("dni") || ""),
+      tipo_documento: String(fd.get("tipo_documento") || "DNI"),
+      numero_documento: String(fd.get("numero_documento") || ""),
       telefono: String(fd.get("telefono") || ""),
       email: String(fd.get("email") || ""),
       direccion: String(fd.get("direccion") || ""),
+      nombres: String(fd.get("nombres") || ""),
+      apellido_paterno: String(fd.get("apellido_paterno") || ""),
+      apellido_materno: String(fd.get("apellido_materno") || ""),
+      nombre_comercial: String(fd.get("nombre_comercial") || ""),
+      estado_contribuyente: String(fd.get("estado_contribuyente") || ""),
+      condicion_domicilio: String(fd.get("condicion_domicilio") || ""),
+      departamento: String(fd.get("departamento") || ""),
+      provincia: String(fd.get("provincia") || ""),
+      distrito: String(fd.get("distrito") || ""),
       notas: String(fd.get("notas") || ""),
     };
 
@@ -123,17 +144,24 @@ export default function ClientesPage() {
           <input name="nombre" required defaultValue={defaults.nombre} />
         </div>
         <div className="field">
-          <label>DNI (8 dígitos)</label>
+          <label>Tipo de documento</label>
+          <select name="tipo_documento" defaultValue={defaults.tipo_documento}>
+            <option value="DNI">DNI</option>
+            <option value="RUC">RUC</option>
+          </select>
+        </div>
+        <div className="field">
+          <label>Número de documento</label>
           <input
-            name="dni"
+            name="numero_documento"
             required
             inputMode="numeric"
-            pattern="\d{8}"
-            maxLength={8}
-            placeholder="12345678"
-            title="Exactamente 8 dígitos"
-            defaultValue={defaults.dni}
-            onInput={(e) => onDigitsOnly(e, 8)}
+            pattern="\d{8,11}"
+            maxLength={11}
+            placeholder="DNI: 12345678 · RUC: 20123456789"
+            title="DNI de 8 o RUC de 11 dígitos, según el tipo seleccionado"
+            defaultValue={defaults.numero_documento || defaults.dni}
+            onInput={(e) => onDigitsOnly(e, 11)}
           />
         </div>
         <div className="field">
@@ -166,6 +194,47 @@ export default function ClientesPage() {
           <label>Dirección</label>
           <input name="direccion" defaultValue={defaults.direccion} />
         </div>
+        <details className="field full">
+          <summary>Datos fiscales complementarios</summary>
+          <div className="form-grid" style={{ marginTop: ".75rem" }}>
+            <div className="field">
+              <label>Nombres</label>
+              <input name="nombres" maxLength={120} defaultValue={defaults.nombres} />
+            </div>
+            <div className="field">
+              <label>Apellido paterno</label>
+              <input name="apellido_paterno" maxLength={120} defaultValue={defaults.apellido_paterno} />
+            </div>
+            <div className="field">
+              <label>Apellido materno</label>
+              <input name="apellido_materno" maxLength={120} defaultValue={defaults.apellido_materno} />
+            </div>
+            <div className="field">
+              <label>Nombre comercial</label>
+              <input name="nombre_comercial" maxLength={160} defaultValue={defaults.nombre_comercial} />
+            </div>
+            <div className="field">
+              <label>Estado del contribuyente</label>
+              <input name="estado_contribuyente" maxLength={80} defaultValue={defaults.estado_contribuyente} />
+            </div>
+            <div className="field">
+              <label>Condición del domicilio fiscal</label>
+              <input name="condicion_domicilio" maxLength={80} defaultValue={defaults.condicion_domicilio} />
+            </div>
+            <div className="field">
+              <label>Departamento</label>
+              <input name="departamento" maxLength={100} defaultValue={defaults.departamento} />
+            </div>
+            <div className="field">
+              <label>Provincia</label>
+              <input name="provincia" maxLength={100} defaultValue={defaults.provincia} />
+            </div>
+            <div className="field">
+              <label>Distrito</label>
+              <input name="distrito" maxLength={100} defaultValue={defaults.distrito} />
+            </div>
+          </div>
+        </details>
         <div className="field full">
           <label>Notas</label>
           <textarea name="notas" defaultValue={defaults.notas} />
@@ -235,7 +304,7 @@ export default function ClientesPage() {
               <thead>
                 <tr>
                   <th>Nombre</th>
-                  <th>DNI</th>
+                  <th>Documento</th>
                   <th>Teléfono</th>
                   <th>Email</th>
                   <th>Dirección</th>
@@ -248,7 +317,11 @@ export default function ClientesPage() {
                     <td>
                       {c.nombre}
                     </td>
-                    <td>{c.dni || "—"}</td>
+                    <td>
+                      {c.numero_documento
+                        ? `${c.tipo_documento} ${c.numero_documento}`
+                        : c.dni || "—"}
+                    </td>
                     <td>{c.telefono || "—"}</td>
                     <td>{c.email || "—"}</td>
                     <td>{c.direccion || "—"}</td>
@@ -374,9 +447,20 @@ export default function ClientesPage() {
                               id: c.id,
                               nombre: c.nombre,
                               dni: c.dni || "",
+                              tipo_documento: c.tipo_documento || "DNI",
+                              numero_documento: c.numero_documento || c.dni || "",
                               telefono: c.telefono || "",
                               email: c.email || "",
                               direccion: c.direccion || "",
+                              nombres: c.nombres || "",
+                              apellido_paterno: c.apellido_paterno || "",
+                              apellido_materno: c.apellido_materno || "",
+                              nombre_comercial: c.nombre_comercial || "",
+                              estado_contribuyente: c.estado_contribuyente || "",
+                              condicion_domicilio: c.condicion_domicilio || "",
+                              departamento: c.departamento || "",
+                              provincia: c.provincia || "",
+                              distrito: c.distrito || "",
                               notas: c.notas || "",
                             });
                           }}
@@ -391,9 +475,20 @@ export default function ClientesPage() {
                                 id: c.id,
                                 nombre: c.nombre,
                                 dni: c.dni || "",
+                                tipo_documento: c.tipo_documento || "DNI",
+                                numero_documento: c.numero_documento || c.dni || "",
                                 telefono: c.telefono || "",
                                 email: c.email || "",
                                 direccion: c.direccion || "",
+                                nombres: c.nombres || "",
+                                apellido_paterno: c.apellido_paterno || "",
+                                apellido_materno: c.apellido_materno || "",
+                                nombre_comercial: c.nombre_comercial || "",
+                                estado_contribuyente: c.estado_contribuyente || "",
+                                condicion_domicilio: c.condicion_domicilio || "",
+                                departamento: c.departamento || "",
+                                provincia: c.provincia || "",
+                                distrito: c.distrito || "",
                                 notas: c.notas || "",
                               })}
                               {formError ? (
